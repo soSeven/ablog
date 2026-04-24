@@ -1,0 +1,74 @@
+---
+---
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-greeting">你好，我是</p>
+    <h1 class="hero-name">张三</h1>
+    <h2 class="hero-title">全栈开发工程师 / 博客作者</h2>
+    <p class="hero-desc">
+      热爱技术，记录学习与思考。在这里分享编程心得、项目经验和技术探索。
+    </p>
+    <div class="hero-actions">
+      <a href="/blog" class="btn btn-primary">阅读博客</a>
+      <a href="/about" class="btn btn-outline">关于我</a>
+    </div>
+  </div>
+  <div class="hero-bg">
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+    <div class="hero-circle c3"></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-greeting {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .hero-name {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    color: var(--text-h);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--primary-light);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+  .hero-circle.c1 { width: 600px; height: 600px; background: var(--primary); top: -200px; right: -100px; }
+  .hero-circle.c2 { width: 400px; height: 400px; background: var(--accent); bottom: -100px; left: -100px; }
+  .hero-circle.c3 { width: 300px; height: 300px; background: #ff6b9d; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+</style>

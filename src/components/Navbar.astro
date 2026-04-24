@@ -1,0 +1,117 @@
+---
+const links = [
+  { href: '/', label: '首页' },
+  { href: '/blog', label: '博客' },
+  { href: '/about', label: '关于' },
+];
+---
+
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo">Blog</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span class="hamburger" id="hamburger"></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    {links.map(l => (
+      <li><a href={l.href}>{l.label}</a></li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const toggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const hamburger = document.getElementById('hamburger');
+
+  window.addEventListener('scroll', () => {
+    navbar?.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  toggle?.addEventListener('click', () => {
+    navLinks?.classList.toggle('open');
+    hamburger?.classList.toggle('open');
+  });
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .navbar.scrolled {
+    background: rgba(15, 15, 26, 0.9);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  }
+  .nav-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-h); }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .hamburger::before, .hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    transition: transform 0.3s;
+  }
+  .hamburger::before { top: -7px; }
+  .hamburger::after { top: 7px; }
+  .hamburger.open { background: transparent; }
+  .hamburger.open::before { transform: rotate(45deg); top: 0; }
+  .hamburger.open::after { transform: rotate(-45deg); top: 0; }
+
+  @media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: rgba(15, 15, 26, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 2rem;
+      gap: 1rem;
+    }
+    .nav-links.open { display: flex; }
+  }
+</style>
